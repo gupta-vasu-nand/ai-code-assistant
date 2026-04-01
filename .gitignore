@@ -1,0 +1,274 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+.virtualenv
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.example
+
+# Logs
+logs/
+*.log
+*.log.*
+app.log
+error.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-*
+.idea/
+.project
+.pydevproject
+.settings/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+.hypothesis/
+.tox/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# FAISS Index and Data Files
+app/data/processed/*
+!app/data/processed/.gitkeep
+app/data/raw/*
+!app/data/raw/.gitkeep
+*.faiss
+*.meta
+*.index
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded files
+uploads/
+temp/
+tmp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.bak
+*.tmp
+*.swp
+*.swo
+*~
+
+# Application specific
+*.pid
+*.seed
+*.lock
+*.pid
+.env.backup
+.env.bak
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# Documentation
+docs/_build/
+site/
+
+# Coverage reports
+coverage/
+coverage.xml
+*.coverage
+
+# Python package manager
+pip-log.txt
+pip-delete-this-directory.txt
+pip-selfcheck.json
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# pytype
+.pytype/
+
+# Profiling data
+*.prof
+*.lprof
+
+# Secret files
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+
+# Backup files
+*.backup
+*.old
+*.orig
+
+# Local development
+.env.development
+.env.test
+.env.staging
+.env.production
+config.local.py
+settings.local.py
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# IDE specific - VSCode
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+.vscode/extensions.json
+.code-workspace
+
+# IDE specific - IntelliJ/PyCharm
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dataSources.local.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/uiDesigner.xml
+.idea/gradle.xml
+.idea/libraries/
+
+# NPM/Yarn (if frontend is in the same repo)
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+yarn.lock
+package-lock.json
+.pnpm-debug.log
+
+# Next.js specific (if applicable)
+.next/
+out/
+*.tsbuildinfo
+.next
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*.swn
+*~
+
+# Python wheel
+*.whl
+
+# MacOS specific
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux specific
+.directory
+*.lnk
+*.desktop
+
+# Windows specific
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Backup files
+*.bak
+*.old
+*.orig
+*.rej
+
+# Local development files
+*.local
+*.dev
+*.staging
+
+# Secrets and credentials
+*.secret
+*.key
+*.pem
+*.crt
+*.cert
+credentials.json
+service-account.json
+
+# Sentry
+.sentry-native/
+
+# Logrotate
+*.gz
+*.zip
+*.tar
+*.tar.gz

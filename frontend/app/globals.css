@@ -1,0 +1,650 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-secondary: #6b7280;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  
+  /* Font families */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+  
+  /* Spacing */
+  --spacing: 0.25rem;
+  
+  /* Animations */
+  --animate-bounce-slow: bounce 1.5s infinite;
+  --animate-pulse-slow: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-typing: typing 0.5s ease-out;
+}
+
+/* Light theme (default) */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --nav-bg: #ffffff;
+  --nav-border: #e5e7eb;
+  --message-user-bg: #3b82f6;
+  --message-user-text: #ffffff;
+  --message-assistant-bg: #f3f4f6;
+  --message-assistant-text: #1f2937;
+  --code-bg: #1f2937;
+  --code-text: #f3f4f6;
+  --toast-bg: #ffffff;
+  --toast-text: #1f2937;
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --card-bg: #1f2937;
+    --card-border: #374151;
+    --input-bg: #1f2937;
+    --input-border: #4b5563;
+    --nav-bg: #111827;
+    --nav-border: #1f2937;
+    --message-user-bg: #3b82f6;
+    --message-user-text: #ffffff;
+    --message-assistant-bg: #1f2937;
+    --message-assistant-text: #f3f4f6;
+    --code-bg: #111827;
+    --code-text: #e5e7eb;
+    --toast-bg: #1f2937;
+    --toast-text: #f3f4f6;
+  }
+}
+
+/* Base styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Markdown content styles - without prose */
+.markdown-content {
+  @apply max-w-none;
+}
+
+.markdown-content pre {
+  @apply rounded-lg overflow-x-auto my-2 p-3;
+  background-color: var(--code-bg);
+}
+
+.markdown-content code {
+  @apply font-mono text-sm;
+}
+
+.markdown-content p {
+  @apply my-1 leading-relaxed;
+}
+
+.markdown-content ul, 
+.markdown-content ol {
+  @apply my-1 pl-4;
+}
+
+.markdown-content li {
+  @apply my-0.5;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #e5e7eb;
+  @apply pl-4 my-2 italic;
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-content blockquote {
+    border-left-color: #374151;
+  }
+}
+
+.markdown-content a {
+  @apply text-blue-600 hover:underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-content a {
+    @apply text-blue-400;
+  }
+}
+
+.markdown-content h1 {
+  @apply text-2xl font-bold my-3;
+}
+
+.markdown-content h2 {
+  @apply text-xl font-bold my-2;
+}
+
+.markdown-content h3 {
+  @apply text-lg font-bold my-1;
+}
+
+.markdown-content table {
+  @apply border-collapse my-2 w-full;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #e5e7eb;
+  @apply px-3 py-1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-content th,
+  .markdown-content td {
+    border-color: #374151;
+  }
+}
+
+.markdown-content th {
+  @apply bg-gray-100;
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-content th {
+    @apply bg-gray-800;
+  }
+}
+
+/* Code block specific styles */
+pre[class*="language-"] {
+  @apply rounded-lg p-3 my-2 overflow-x-auto;
+  background-color: var(--code-bg) !important;
+}
+
+code[class*="language-"] {
+  @apply font-mono text-sm;
+  color: var(--code-text) !important;
+}
+
+/* Inline code */
+:not(pre) > code {
+  @apply bg-gray-100 rounded px-1 py-0.5 font-mono text-sm;
+  color: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :not(pre) > code {
+    @apply bg-gray-800;
+  }
+}
+
+/* Custom animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes typing {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animation classes */
+.animate-bounce-slow {
+  animation: bounce 1.5s infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-typing {
+  animation: typing 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Loading shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  }
+}
+
+/* Toast animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.toast-enter {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.toast-exit {
+  animation: slideOutRight 0.3s ease-out;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  @apply flex space-x-1;
+}
+
+.typing-indicator span {
+  @apply w-2 h-2 bg-gray-400 rounded-full;
+  animation: bounce 0.8s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Message transitions */
+.message-enter {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Custom focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+@media (prefers-color-scheme: dark) {
+  *:focus-visible {
+    ring-offset-color: var(--background);
+  }
+}
+
+/* Button hover effects */
+.btn-hover-effect {
+  @apply transition-all duration-200 transform;
+}
+
+.btn-hover-effect:hover {
+  @apply scale-105;
+}
+
+.btn-hover-effect:active {
+  @apply scale-95;
+}
+
+/* Glass morphism effects */
+.glass {
+  @apply bg-white/80 backdrop-blur-sm;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    @apply bg-gray-900/80;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: currentColor;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Disable transitions for specific properties */
+.no-transition {
+  transition: none;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+/* Responsive utilities */
+@utility container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@utility container-sm {
+  max-width: 640px;
+}
+
+@utility container-md {
+  max-width: 768px;
+}
+
+@utility container-lg {
+  max-width: 1024px;
+}
+
+@utility container-xl {
+  max-width: 1280px;
+}
+
+@utility container-2xl {
+  max-width: 1536px;
+}
+
+/* Code syntax highlighting overrides */
+pre code.hljs {
+  @apply p-0;
+}
+
+.hljs {
+  background: var(--code-bg) !important;
+  color: var(--code-text) !important;
+}
+
+/* Line numbers for code blocks */
+.line-number {
+  @apply inline-block w-8 text-right mr-4 select-none;
+  color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  .line-number {
+    color: #9ca3af;
+  }
+}
+
+/* Drag and drop styles */
+.drag-active {
+  @apply border-blue-500;
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .drag-active {
+    background-color: rgba(59, 130, 246, 0.2);
+  }
+}
+
+.drag-overlay {
+  @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50;
+  backdrop-filter: blur(4px);
+}
+
+/* File upload progress */
+.progress-bar {
+  @apply relative overflow-hidden rounded-full;
+}
+
+.progress-bar::after {
+  content: '';
+  @apply absolute inset-0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-gray-200 rounded animate-pulse;
+}
+
+@media (prefers-color-scheme: dark) {
+  .skeleton {
+    @apply bg-gray-700;
+  }
+}
+
+/* Card styles */
+.card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+}
+
+.card-hover {
+  @apply transition-all duration-200 hover:shadow-md;
+}
+
+/* Input styles */
+.input-base {
+  @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900
+         focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+         disabled:bg-gray-100 disabled:cursor-not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input-base {
+    @apply border-gray-600 bg-gray-900 text-gray-100 disabled:bg-gray-800;
+  }
+}
+
+/* Button base styles */
+.btn-base {
+  @apply inline-flex items-center justify-center rounded-lg font-medium
+         transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Message animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Toast animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.animate-slide-out {
+  animation: slideOutRight 0.3s ease-out;
+}
+
+/* Custom scrollbar for chat */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.dark .overflow-y-auto::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+.dark .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+}
+
+.dark .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
